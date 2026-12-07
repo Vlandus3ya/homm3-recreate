@@ -2,7 +2,7 @@
 
 A Windows-focused project based on the VCMI engine. The planned public builds are separate **Win32 (32-bit)** and **x64 (64-bit)** packages. Linux is not a target for the initial release.
 
-> **Development status: PAUSED.** Development and public releases are on hold while the project reviews licensing for original Heroes III materials and considers future team capacity. The repository and its development history are being preserved. This is a pause, not a cancellation.
+> **Development status: RESUMED on the `development-resumed` branch.** Work may continue on original code, tooling, documentation, and independently created open resources. Public releases remain subject to third-party licensing review. This is not permission to redistribute Ubisoft-owned Heroes III materials.
 
 ## Project direction
 
@@ -32,7 +32,7 @@ The repository contains an initial resource-pack scaffold and asset specificatio
 
 ## Windows installer pipeline
 
-The repository contains a Windows Actions workflow that builds the VCMI runtime and the Recreate front ends for Win32 and x64, then compiles separate Inno Setup installers. These build files are preserved for reference; **the project is paused and no new public releases are planned during the pause**. The installer must not bundle proprietary Heroes III game data.
+The repository contains a Windows Actions workflow that builds the VCMI runtime and the Recreate front ends for Win32 and x64, then compiles separate Inno Setup installers. These build files are preserved for reference; the project must not bundle proprietary Heroes III game data.
 
 ## Required Heroes III content
 
