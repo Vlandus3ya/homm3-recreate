@@ -1,12 +1,24 @@
 # Heroes of Might and Magic III: Recreate
 
-A Windows-focused project based on the VCMI engine. The planned public builds are separate **Win32 (32-bit)** and **x64 (64-bit)** packages. Linux is not a target for the initial release.
+**Heroes of Might and Magic III: Recreate** is a Windows-focused project to recreate the classic, retro-style Heroes III experience through an independent implementation. The goal is to preserve the original game's presentation and feel rather than modernize it or replace its identity with another engine.
 
-> **Development status: PAUSED.** Development and public releases are on hold while the project reviews licensing for original Heroes III materials and considers future team capacity. The repository and its development history are being preserved. This is a pause, not a cancellation.
+The planned Windows targets are separate **Win32 (32-bit)** and **x64 (64-bit)** builds. Linux is not an initial target.
+
+> **Development status: PAUSED.** Development and public releases are on hold while the project reviews licensing for original Heroes III materials and considers future team capacity. The repository and its history are being preserved. This is a pause, not a cancellation.
 
 ## Project direction
 
-Heroes III: Recreate aims to provide a near-original Heroes III experience in a standalone, convenient package. The project requires original game content for that goal, but no permission to redistribute Ubisoft-owned Heroes III materials has been confirmed.
+### Independent implementation — no VCMI
+
+Recreate is **not based on VCMI and will not use VCMI as its game engine or editor foundation**. The project is intended to have its own implementation and preserve the classic Heroes III retro form.
+
+The repository may still contain older VCMI-related code, references, submodule configuration, or build scripts from an earlier direction. Those are legacy remnants, not dependencies or part of the agreed target architecture. They must not be treated as the foundation of future Recreate development.
+
+The long-term goal is to implement the game systems independently. The current repository does **not** yet contain a complete, playable standalone Heroes III engine; the independent engine and its systems remain development work.
+
+### Original game content and licensing
+
+The project aims to recreate the classic experience, but no permission to redistribute Ubisoft-owned Heroes III materials has been confirmed.
 
 Until the necessary permissions are confirmed:
 
@@ -15,32 +27,29 @@ Until the necessary permissions are confirmed:
 - Keep existing source code, branches, and project history preserved.
 - Any future release plan must be reviewed for third-party licensing and attribution requirements.
 
-## Current implementation
+Original Recreate-owned resources may be created separately. They must not copy or trace proprietary Heroes III artwork, audio, maps, or other protected materials.
 
-### Recreate Modding Studio
-The native Windows front end starts VCMI Map Editor and opens selected .h3m/.vmap maps or .h3c/.vcmp campaigns. It delegates editing to the real VCMI editor.
+## Current repository state
 
-### No-original-files diagnostic mode
-The Recreate launcher supports a diagnostic mode that can run without original Heroes III data:
+The current codebase contains early Windows utilities and build infrastructure inherited in part from the previous VCMI-oriented prototype. These files are not evidence that the independent game engine is implemented.
 
-- Launch `h3r.exe /check` (or `h3r.exe --check`) to inspect the installed VCMI runtime, client executable, game-data folder, map folder, and Mods folder.
-- If the normal launcher detects missing game data or maps, it offers to run the diagnostic instead of trying to start a game that cannot load.
-- This is an installation check, not a playable demo and not a replacement for the original game resources.
+- **Launcher (`h3r.exe`)** — an early Windows launcher/diagnostic utility. Its current implementation still contains legacy VCMI runtime references and must be adapted before it can serve the independent engine.
+- **Modding Studio** — an early native Windows front end. Its current implementation still delegates some work to the VCMI Map Editor; this is legacy behavior and is not the intended Recreate editor architecture.
+- **Open Resources** — an initial specification for creating original project-owned game resources. It is a plan/scaffold, not a complete playable resource pack.
+- **Build and installer workflows** — existing workflows may still refer to the old VCMI-based prototype. They need to be revised as the independent architecture is implemented.
 
-### Open Resources initiative
-The repository contains an initial resource-pack scaffold and asset specification in [docs/OPEN_RESOURCES.md](docs/OPEN_RESOURCES.md). This material may support future work, but it does not replace the original resources required by the project's near-original direction.
+## Planned platform targets
 
-## Windows installer pipeline
-
-The repository contains a Windows Actions workflow that builds the VCMI runtime and the Recreate front ends for Win32 and x64, then compiles separate Inno Setup installers. These build files are preserved for reference; **the project is paused and no new public releases are planned during the pause**. The installer must not bundle proprietary Heroes III game data.
-
-## Required Heroes III content
-
-Recreate aims to preserve the original expansion content supported by the selected VCMI revision, including Armageddon's Blade and the Conflux faction. These are project requirements, not claims that every feature is implemented. Distribution of original Heroes III assets or campaign files requires appropriate permission.
+- Windows Win32 (32-bit).
+- Windows x64 (64-bit).
+- Classic, retro-style presentation inspired by the original Heroes III.
+- An independently developed game implementation, tools, and resource pipeline.
 
 ## Build on Windows
 
-Requirements: Visual Studio 2022 with the Desktop development with C++ workload, CMake 3.20+, and Windows SDK.
+The current CMake project requires Visual Studio 2022 with the Desktop development with C++ workload, CMake 3.20+, and Windows SDK.
+
+The existing build commands are:
 
 ```powershell
 cmake -S . -B build-win32 -A Win32
@@ -49,12 +58,9 @@ cmake -S . -B build-x64 -A x64
 cmake --build build-x64 --config Release
 ```
 
-## Third-party engine
-
-VCMI is an independent open-source project. Recreate must preserve VCMI notices and comply with the license terms for any VCMI code used or modified. VCMI is not implied to endorse this project.
+These commands build the repository's current utilities; they do not produce a complete playable Recreate game.
 
 ## Intro credits
 
 1. **Vladislav Sanko (Vlandus3ya)** — Creator and Beta Tester.
 2. **ChatGPT (GPT-6)** — Coding assistance.
-3. **VCMI Team** — Engine and editor capabilities.
