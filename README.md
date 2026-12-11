@@ -4,7 +4,7 @@
 
 The planned Windows targets are separate **Win32 (32-bit)** and **x64 (64-bit)** builds. Linux is not an initial target.
 
-> **Development status: PAUSED.** Development and public releases are on hold while the project reviews licensing for original Heroes III materials and considers future team capacity. The repository and its history are being preserved. This is a pause, not a cancellation.
+> **Development status: ACTIVE — DEVELOPMENT HAS RESUMED.** Work on Heroes III: Recreate has resumed. The project is continuing toward an independent implementation that preserves the classic retro style and does not use VCMI. Public distribution remains subject to review of third-party licensing and attribution requirements.
 
 ## Project direction
 
